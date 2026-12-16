@@ -24,4 +24,6 @@ jobs:
         env:
           SHRIKE_CLI: /tmp/shrike-cli/node_modules/getshrike/bin/shrike.mjs
       - if: always()
-        run: echo "shrike count output = ${{ steps.shrike.outputs.count }}"
+        run: |
+          echo "shrike count output = ${{ steps.shrike.outputs.count }}"
+          node -e "const d=require('./.shrike/action-delta.json'); console.log('newlyDead', (d.newlyDead||[]).length, 'files', (d.newlyDeadFiles||[]).length, 'incomparable', JSON.stringify(d.incomparable), 'base', d.base && d.base.commit, 'head', d.head && d.head.commit)"
