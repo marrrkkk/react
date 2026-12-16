@@ -13,7 +13,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-      - run: npm install --no-save getshrike@1.9.0
+      - run: npm install --prefix /tmp/shrike-cli getshrike@1.9.0
       - id: shrike
         uses: getshrike/shrike/packages/action@v1.9.0
         with:
@@ -21,5 +21,7 @@ jobs:
           base: origin/main
           fail-on: never
           max-items: "0"
+        env:
+          SHRIKE_CLI: /tmp/shrike-cli/node_modules/getshrike/bin/shrike.mjs
       - if: always()
         run: echo "shrike count output = ${{ steps.shrike.outputs.count }}"
